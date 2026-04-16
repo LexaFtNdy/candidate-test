@@ -6,6 +6,7 @@ use App\Models\Supplier;
 use App\Services\SupplierExportService;
 use App\Services\SupplierImportService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ImportExportController extends Controller
 {
@@ -16,6 +17,9 @@ class ImportExportController extends Controller
 
     public function export(Supplier $supplier)
     {
+        // For demonstration, anyone could potentially export if we let them,
+        // but we'll stick to typical auth logic. Let's assume view implies export.
+        Gate::authorize('view', $supplier);
         $data = $this->exportService->export($supplier);
         $filename = str_replace(' ', '_', strtolower($supplier->name)) . '_export.json';
 
@@ -25,11 +29,13 @@ class ImportExportController extends Controller
 
     public function showImportForm(Supplier $supplier)
     {
+        Gate::authorize('update', $supplier);
         return view('import.upload', compact('supplier'));
     }
 
     public function analyzeImport(Request $request, Supplier $supplier)
     {
+        Gate::authorize('update', $supplier);
         $request->validate([
             'file' => ['nullable', 'file', 'mimes:json,txt', 'max:2048'],
             'json_string' => ['nullable', 'string'],
@@ -69,6 +75,7 @@ class ImportExportController extends Controller
 
     public function resolveConflicts(Request $request, Supplier $supplier)
     {
+        Gate::authorize('update', $supplier);
         $importData = session("import_data_{$supplier->id}");
         $analysis = session("import_analysis_{$supplier->id}");
 
