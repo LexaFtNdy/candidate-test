@@ -4,9 +4,111 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beam Analysis Plot</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            padding: 24px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 24px;
+            color: #1a237e;
+            font-size: 1.6rem;
+        }
+
+        .input-panel {
+            max-width: 520px;
+            margin: 0 auto 32px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            padding: 24px;
+        }
+
+        .input-panel table { width: 100%; border-collapse: collapse; }
+
+        .input-panel td {
+            padding: 6px 8px;
+            vertical-align: middle;
+        }
+
+        .input-panel td:first-child {
+            font-weight: 600;
+            white-space: nowrap;
+            width: 180px;
+        }
+
+        .input-panel input, .input-panel select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .input-panel input:focus, .input-panel select:focus {
+            outline: none;
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 3px rgba(26,115,232,0.15);
+        }
+
+        .input-panel hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 4px 0;
+        }
+
+        #calculate {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #1a73e8;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        #calculate:hover { background: #1557b0; }
+        #calculate:active { transform: scale(0.98); }
+
+        .charts-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .chart-wrapper {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            padding: 20px;
+        }
+
+        canvas { max-height: 320px; }
+
+        .unit-label {
+            font-size: 12px;
+            color: #777;
+            margin-left: 4px;
+        }
+    </style>
 </head>
 <body>
-    <form>
+    <h1>🏗️ Beam Analysis Plot</h1>
+
+    <form class="input-panel">
         <table>
             <tr>
                 <td>Condition</td>
@@ -19,15 +121,15 @@
             </tr>
             <tr>
                 <td>Load Force (w)</td>
-                <td><input type="text" id="w"> kN/m</td>
+                <td><input type="text" id="w" placeholder="e.g. 20"> <span class="unit-label">kN/m</span></td>
             </tr>
             <tr>
                 <td>Primary Span (L1)</td>
-                <td><input type="text" id="primarySpan" value="4"> m</td>
+                <td><input type="text" id="primarySpan" value="4"> <span class="unit-label">m</span></td>
             </tr>
             <tr>
                 <td>Secondary Span (L2)</td>
-                <td><input type="text" id="secondarySpan" value=""> m</td>
+                <td><input type="text" id="secondarySpan" value="" placeholder="For two-span only"> <span class="unit-label">m</span></td>
             </tr>
             <tr>
                 <td colspan="2"><hr></td>
@@ -37,8 +139,8 @@
                 <td><input type="text" id="j2" value="2"></td>
             </tr>
             <tr>
-                <td>Bending Stiffnes (EI)</td>
-                <td><input type="text" id="EI" value="3150000000000"> Nmm<sup>2</sup></td>
+                <td>Bending Stiffness (EI)</td>
+                <td><input type="text" id="EI" value="3150000000000"> <span class="unit-label">Nmm²</span></td>
             </tr>
 
             <tr>
@@ -46,23 +148,30 @@
             </tr>
 
             <tr>
-                <td colspan="2" style="text-align: center;">
+                <td colspan="2">
                     <button type="button" id="calculate">Calculate</button>
                 </td>
             </tr>
         </table>
     </form>
-    <canvas id="deflection_plot"></canvas>
-    <canvas id="shear_force_plot"></canvas>
-    <canvas id="bending_moment_plot"></canvas>
 
+    <div class="charts-container">
+        <div class="chart-wrapper">
+            <canvas id="deflection_plot"></canvas>
+        </div>
+        <div class="chart-wrapper">
+            <canvas id="shear_force_plot"></canvas>
+        </div>
+        <div class="chart-wrapper">
+            <canvas id="bending_moment_plot"></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="js/beam-analysis.js"></script>
     <script src="js/analysis-plotter.js"></script>
 
     <script>
-        /**
-         * Get float value of specified field
-         */
         function floatVal(id) {
             return parseFloat(
                 document.getElementById(id).value
@@ -79,7 +188,8 @@
             beam.primarySpan    = floatVal('primarySpan');
             beam.secondarySpan  = floatVal('secondarySpan');
             beam.material       = new Material('No Name', {
-                EI : floatVal('EI')
+                EI : floatVal('EI'),
+                j2 : floatVal('j2')
             });
 
             var plotter = {
