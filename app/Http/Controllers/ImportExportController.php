@@ -47,24 +47,13 @@ class ImportExportController extends Controller
 
         $analysis = $this->importService->analyze($supplier, $importData);
 
-        if (!$analysis['has_conflicts']) {
-            $stats = $this->importService->applyImport($supplier, $importData);
-
-            if ($stats['layups_created'] === 0 && $stats['layers_created'] === 0) {
-                return redirect()->route('suppliers.show', $supplier)
-                    ->with('info', 'Upload ignored: The imported JSON data is exactly equal to the existing database records. No changes were necessary.');
-            }
-
-            return redirect()->route('suppliers.show', $supplier)
-                ->with('success', "Import successful: Created {$stats['layups_created']} new layups and {$stats['layers_created']} new layers.");
-        }
-
+        // Always redirect to the preview/conflict resolution page for "Dry Run" confirmation
         session([
             "import_data_{$supplier->id}" => $importData,
             "import_analysis_{$supplier->id}" => $analysis,
         ]);
 
-        return view('import.conflicts', [
+        return view('import.preview', [
             'supplier' => $supplier,
             'analysis' => $analysis,
         ]);

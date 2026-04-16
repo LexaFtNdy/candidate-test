@@ -14,6 +14,8 @@ class SupplierImportService
         $conflicts = [];
         $newLayups = [];
         $newLayers = [];
+        $identicalLayups = 0;
+        $identicalLayers = 0;
 
         foreach ($importData['layups'] ?? [] as $layupData) {
             $existingLayup = $supplier->layups()->where('name', $layupData['name'])->first();
@@ -22,6 +24,7 @@ class SupplierImportService
                 $newLayups[] = $layupData;
                 continue;
             }
+            $identicalLayups++;
 
             foreach ($layupData['layers'] ?? [] as $layerData) {
                 $existingLayer = $existingLayup->layers()
@@ -41,9 +44,8 @@ class SupplierImportService
 
                 if ($hasDiff) {
                     $conflicts[] = [
-                        'layup_name' => $layupData['name'],
                         'layup_id' => $existingLayup->id,
-                        'layer_id' => $existingLayer->id,
+                        'layup_name' => $existingLayup->name,
                         'layer_order' => $layerData['layer_order'],
                         'existing' => [
                             'thickness' => (float) $existingLayer->thickness,
@@ -56,6 +58,8 @@ class SupplierImportService
                             'angle' => (float) $layerData['angle'],
                         ],
                     ];
+                } else {
+                    $identicalLayers++;
                 }
             }
         }
@@ -64,6 +68,8 @@ class SupplierImportService
             'conflicts' => $conflicts,
             'new_layups' => $newLayups,
             'new_layers' => $newLayers,
+            'identical_layups' => $identicalLayups,
+            'identical_layers' => $identicalLayers,
             'has_conflicts' => count($conflicts) > 0,
         ];
     }
