@@ -30,6 +30,12 @@
                 </div>
             @endif
 
+            @if (session('info'))
+                <div class="mb-4 rounded-md bg-blue-50 dark:bg-blue-900/30 p-4">
+                    <p class="text-sm font-medium text-blue-800 dark:text-blue-300">ℹ️ {{ session('info') }}</p>
+                </div>
+            @endif
+
             @if ($errors->any())
                 <div class="mb-4 rounded-md bg-red-50 dark:bg-red-900/30 p-4">
                     @foreach ($errors->all() as $error)

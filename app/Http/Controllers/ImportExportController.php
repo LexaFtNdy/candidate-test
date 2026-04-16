@@ -50,8 +50,13 @@ class ImportExportController extends Controller
         if (!$analysis['has_conflicts']) {
             $stats = $this->importService->applyImport($supplier, $importData);
 
+            if ($stats['layups_created'] === 0 && $stats['layers_created'] === 0) {
+                return redirect()->route('suppliers.show', $supplier)
+                    ->with('info', 'Upload ignored: The imported JSON data is exactly equal to the existing database records. No changes were necessary.');
+            }
+
             return redirect()->route('suppliers.show', $supplier)
-                ->with('success', "Import completed: {$stats['layups_created']} layups created, {$stats['layers_created']} layers created.");
+                ->with('success', "Import successful: Created {$stats['layups_created']} new layups and {$stats['layers_created']} new layers.");
         }
 
         session([
