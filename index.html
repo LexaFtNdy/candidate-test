@@ -165,16 +165,25 @@
             bendingMoment : new AnalysisPlotter('bending_moment_plot')
         };
 
+        function clearCharts() {
+            Object.keys(plotterInstances).forEach(function(key) {
+                if (plotterInstances[key].chart) {
+                    plotterInstances[key].chart.destroy();
+                    plotterInstances[key].chart = null;
+                }
+            });
+        }
+
         function runAnalysis() {
             var w  = floatVal('w');
             var L1 = floatVal('primarySpan');
             var condition = stringVal('condition');
 
-            if (isNaN(w) || isNaN(L1) || w <= 0 || L1 <= 0) return;
+            if (isNaN(w) || isNaN(L1) || w <= 0 || L1 <= 0) { clearCharts(); return; }
 
             if (condition === 'two-span-unequal') {
                 var L2 = floatVal('secondarySpan');
-                if (isNaN(L2) || L2 <= 0) return;
+                if (isNaN(L2) || L2 <= 0) { clearCharts(); return; }
             }
 
             var beam = new Beam();
@@ -205,7 +214,10 @@
             document.getElementById(id).addEventListener('input', debouncedAnalysis);
         });
 
-        document.getElementById('condition').addEventListener('change', runAnalysis);
+        document.getElementById('condition').addEventListener('change', function() {
+            clearCharts();
+            runAnalysis();
+        });
     </script>
 </body>
 </html>
