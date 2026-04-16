@@ -51,10 +51,14 @@
                                         <a href="{{ route('suppliers.export', $supplier) }}" class="text-emerald-600 hover:text-emerald-800 dark:text-emerald-400">Export</a>
                                         <a href="{{ route('suppliers.import', $supplier) }}" class="text-amber-600 hover:text-amber-800 dark:text-amber-400">Import</a>
                                         <a href="{{ route('suppliers.edit', $supplier) }}" class="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400">Edit</a>
-                                        <form method="POST" action="{{ route('suppliers.destroy', $supplier) }}" class="inline" onsubmit="return confirm('Delete this supplier?')">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-800 dark:text-red-400">Delete</button>
-                                        </form>
+                                        <div x-data="{ confirming: false }" class="inline">
+                                            <form method="POST" action="{{ route('suppliers.destroy', $supplier) }}" x-show="confirming" x-cloak class="inline">
+                                                @csrf @method('DELETE')
+                                                <button type="submit" class="text-red-100 bg-red-600 px-1.5 py-0.5 rounded text-xs hover:bg-red-700 transition">Sure?</button>
+                                            </form>
+                                            <button x-show="!confirming" @click="confirming = true; setTimeout(() => confirming = false, 3000)" type="button"
+                                                    class="text-red-600 hover:text-red-800 dark:text-red-400">Delete</button>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty

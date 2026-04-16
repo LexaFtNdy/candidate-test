@@ -51,10 +51,14 @@
                                class="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200 transition">
                                 Edit
                             </a>
-                            <form method="POST" action="{{ route('suppliers.layups.destroy', [$supplier, $layup]) }}" class="inline" onsubmit="return confirm('Delete this layup and all its layers?')">
-                                @csrf @method('DELETE')
-                                <button class="text-xs px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded hover:bg-red-200 transition">Delete</button>
-                            </form>
+                            <div x-data="{ confirming: false }" class="inline">
+                                <form method="POST" action="{{ route('suppliers.layups.destroy', [$supplier, $layup]) }}" x-show="confirming" x-cloak class="inline">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="text-xs px-2 py-1 bg-red-600 text-white rounded hover:bg-red-700 transition">Sure?</button>
+                                </form>
+                                <button x-show="!confirming" @click="confirming = true; setTimeout(() => confirming = false, 3000)" type="button"
+                                        class="text-xs px-2 py-1 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 rounded hover:bg-red-200 transition">Delete</button>
+                            </div>
                         </div>
                     </div>
 
@@ -79,10 +83,14 @@
                                             <td class="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">{{ $layer->angle }}°</td>
                                             <td class="px-4 py-2 text-right text-sm space-x-2">
                                                 <a href="{{ route('suppliers.layups.layers.edit', [$supplier, $layup, $layer]) }}" class="text-indigo-600 hover:underline dark:text-indigo-400">Edit</a>
-                                                <form method="POST" action="{{ route('suppliers.layups.layers.destroy', [$supplier, $layup, $layer]) }}" class="inline" onsubmit="return confirm('Delete this layer?')">
-                                                    @csrf @method('DELETE')
-                                                    <button class="text-red-600 hover:underline dark:text-red-400">Delete</button>
-                                                </form>
+                                                <div x-data="{ confirming: false }" class="inline">
+                                                    <form method="POST" action="{{ route('suppliers.layups.layers.destroy', [$supplier, $layup, $layer]) }}" x-show="confirming" x-cloak class="inline">
+                                                        @csrf @method('DELETE')
+                                                        <button type="submit" class="text-red-100 bg-red-600 px-1.5 py-0.5 rounded text-xs hover:bg-red-700 transition">Sure?</button>
+                                                    </form>
+                                                    <button x-show="!confirming" @click="confirming = true; setTimeout(() => confirming = false, 3000)" type="button"
+                                                            class="text-red-600 hover:underline dark:text-red-400">Delete</button>
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforeach
