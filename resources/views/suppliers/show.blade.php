@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
                 {{ $supplier->name }}
             </h2>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('suppliers.export', $supplier) }}"
                    class="inline-flex items-center px-3 py-1.5 bg-emerald-600 rounded-md text-xs font-semibold text-white uppercase hover:bg-emerald-700 transition">
                     Export JSON
@@ -46,9 +46,9 @@
 
             @forelse ($supplier->layups as $layup)
                 <div class="mb-4 bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                    <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                    <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">{{ $layup->name }}</h3>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <a href="{{ route('suppliers.layups.layers.create', [$supplier, $layup]) }}"
                                class="text-xs px-2 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 rounded hover:bg-indigo-200 transition">
                                 + Layer
@@ -87,15 +87,17 @@
                                             <td class="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">{{ $layer->thickness }} mm</td>
                                             <td class="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">{{ $layer->width }} mm</td>
                                             <td class="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">{{ $layer->angle }}°</td>
-                                            <td class="px-4 py-2 text-right text-sm space-x-2">
-                                                <a href="{{ route('suppliers.layups.layers.edit', [$supplier, $layup, $layer]) }}" class="text-indigo-600 hover:underline dark:text-indigo-400">Edit</a>
-                                                <div x-data="{ confirming: false }" class="inline">
-                                                    <form method="POST" action="{{ route('suppliers.layups.layers.destroy', [$supplier, $layup, $layer]) }}" x-show="confirming" x-cloak class="inline">
-                                                        @csrf @method('DELETE')
-                                                        <button type="submit" class="text-red-100 bg-red-600 px-1.5 py-0.5 rounded text-xs hover:bg-red-700 transition">Sure?</button>
-                                                    </form>
-                                                    <button x-show="!confirming" @click="confirming = true; setTimeout(() => confirming = false, 3000)" type="button"
-                                                            class="text-red-600 hover:underline dark:text-red-400">Delete</button>
+                                            <td class="px-4 py-2 text-right text-sm">
+                                                <div class="flex flex-col sm:flex-row items-end sm:items-center justify-end gap-2">
+                                                    <a href="{{ route('suppliers.layups.layers.edit', [$supplier, $layup, $layer]) }}" class="text-indigo-600 hover:underline dark:text-indigo-400">Edit</a>
+                                                    <div x-data="{ confirming: false }" class="inline">
+                                                        <form method="POST" action="{{ route('suppliers.layups.layers.destroy', [$supplier, $layup, $layer]) }}" x-show="confirming" x-cloak class="inline">
+                                                            @csrf @method('DELETE')
+                                                            <button type="submit" class="text-red-100 bg-red-600 px-1.5 py-0.5 rounded text-xs hover:bg-red-700 transition">Sure?</button>
+                                                        </form>
+                                                        <button x-show="!confirming" @click="confirming = true; setTimeout(() => confirming = false, 3000)" type="button"
+                                                                class="text-red-600 hover:underline dark:text-red-400">Delete</button>
+                                                    </div>
                                                 </div>
                                             </td>
                                         </tr>

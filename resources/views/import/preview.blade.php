@@ -118,8 +118,8 @@
                     </div>
                 @endif
 
-                <div class="flex items-center gap-4 mt-6">
-                    <button type="submit" class="inline-flex items-center px-6 py-3 bg-indigo-600 border border-transparent rounded-md font-semibold text-sm text-white uppercase tracking-widest hover:bg-indigo-700 transition">
+                <div class="flex flex-col sm:flex-row items-center justify-between sm:justify-start gap-4 mt-6">
+                    <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 bg-indigo-600 border border-transparent rounded-md font-semibold text-sm text-white uppercase tracking-widest hover:bg-indigo-700 transition">
                         Confirm & Execute Import
                     </button>
                     <a href="{{ route('suppliers.show', $supplier) }}" class="text-sm text-gray-600 dark:text-gray-400 hover:underline">Cancel Import</a>

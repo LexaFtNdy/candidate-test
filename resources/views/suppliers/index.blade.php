@@ -1,17 +1,17 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
                 Suppliers
             </h2>
             <a href="{{ route('suppliers.create') }}"
-               class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 transition">
+               class="inline-flex w-full sm:w-auto justify-center items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700 transition">
                 + New Supplier
             </a>
         </div>
     </x-slot>
 
-    <div class="py-6">
+    <div class="py-4 sm:py-6">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             @if (session('success'))
@@ -47,17 +47,19 @@
                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                                         {{ $supplier->layups_count }} layup(s)
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm space-x-2">
-                                        <a href="{{ route('suppliers.export', $supplier) }}" class="text-emerald-600 hover:text-emerald-800 dark:text-emerald-400">Export</a>
-                                        <a href="{{ route('suppliers.import', $supplier) }}" class="text-amber-600 hover:text-amber-800 dark:text-amber-400">Import</a>
-                                        <a href="{{ route('suppliers.edit', $supplier) }}" class="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400">Edit</a>
-                                        <div x-data="{ confirming: false }" class="inline">
-                                            <form method="POST" action="{{ route('suppliers.destroy', $supplier) }}" x-show="confirming" x-cloak class="inline">
-                                                @csrf @method('DELETE')
-                                                <button type="submit" class="text-red-100 bg-red-600 px-1.5 py-0.5 rounded text-xs hover:bg-red-700 transition">Sure?</button>
-                                            </form>
-                                            <button x-show="!confirming" @click="confirming = true; setTimeout(() => confirming = false, 3000)" type="button"
-                                                    class="text-red-600 hover:text-red-800 dark:text-red-400">Delete</button>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
+                                        <div class="flex flex-col sm:flex-row items-end sm:items-center justify-end gap-2">
+                                            <a href="{{ route('suppliers.export', $supplier) }}" class="text-emerald-600 hover:text-emerald-800 dark:text-emerald-400">Export</a>
+                                            <a href="{{ route('suppliers.import', $supplier) }}" class="text-amber-600 hover:text-amber-800 dark:text-amber-400">Import</a>
+                                            <a href="{{ route('suppliers.edit', $supplier) }}" class="text-indigo-600 hover:text-indigo-800 dark:text-indigo-400">Edit</a>
+                                            <div x-data="{ confirming: false }" class="inline">
+                                                <form method="POST" action="{{ route('suppliers.destroy', $supplier) }}" x-show="confirming" x-cloak class="inline">
+                                                    @csrf @method('DELETE')
+                                                    <button type="submit" class="text-red-100 bg-red-600 px-1.5 py-0.5 rounded text-xs hover:bg-red-700 transition">Sure?</button>
+                                                </form>
+                                                <button x-show="!confirming" @click="confirming = true; setTimeout(() => confirming = false, 3000)" type="button"
+                                                        class="text-red-600 hover:text-red-800 dark:text-red-400">Delete</button>
+                                            </div>
                                         </div>
                                     </td>
                                 </tr>

@@ -65,9 +65,8 @@
                                       class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 mt-1 block w-full sm:text-sm border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-md font-mono text-sm p-4"></textarea>
                         </div>
                     </div>
-
-                    <div class="flex items-center gap-4 mt-6">
-                        <button type="submit" class="inline-flex items-center px-4 py-2 bg-amber-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-amber-700 transition">Analyze Data</button>
+                    <div class="flex flex-col sm:flex-row items-center justify-between sm:justify-start gap-4 mt-6">
+                        <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center px-4 py-2 bg-amber-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-amber-700 transition">Analyze Data</button>
                         <a href="{{ route('suppliers.show', $supplier) }}" class="text-sm text-gray-600 dark:text-gray-400 hover:underline">Cancel</a>
                     </div>
                 </form>
