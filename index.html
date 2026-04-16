@@ -88,6 +88,25 @@
             color: #777;
             margin-left: 4px;
         }
+
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            h1 { font-size: 1.4rem; margin-bottom: 16px; }
+            .input-panel { padding: 16px; margin-bottom: 24px; }
+            .input-panel table, .input-panel tbody, .input-panel tr, .input-panel td { 
+                display: block; 
+                width: 100%; 
+            }
+            .input-panel tr { margin-bottom: 12px; }
+            .input-panel td { padding: 4px 0; }
+            .input-panel td:first-child { 
+                font-size: 13px; 
+                color: #555; 
+                margin-bottom: -4px;
+            }
+            .charts-container { gap: 16px; }
+            .chart-wrapper { padding: 12px; }
+        }
     </style>
 </head>
 <body>
