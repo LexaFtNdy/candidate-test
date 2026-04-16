@@ -31,10 +31,18 @@ class ImportExportController extends Controller
     public function analyzeImport(Request $request, Supplier $supplier)
     {
         $request->validate([
-            'file' => ['required', 'file', 'mimes:json,txt', 'max:2048'],
+            'file' => ['nullable', 'file', 'mimes:json,txt', 'max:2048'],
+            'json_string' => ['nullable', 'string'],
         ]);
 
-        $content = file_get_contents($request->file('file')->getRealPath());
+        if (!$request->hasFile('file') && empty($request->input('json_string'))) {
+            return back()->withErrors(['file' => 'Please provide a JSON file or paste the JSON text.']);
+        }
+
+        $content = $request->hasFile('file')
+            ? file_get_contents($request->file('file')->getRealPath())
+            : $request->input('json_string');
+
         $importData = json_decode($content, true);
 
         if (json_last_error() !== JSON_ERROR_NONE) {
